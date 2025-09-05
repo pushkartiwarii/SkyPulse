@@ -1,0 +1,16 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Base.Theme.SkyPulse" parent="android:Theme.Holo.Light.DarkActionBar">
+        <!-- Customize your dark theme here. -->
+        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    </style>
+         <!-- Base application theme. -->
+         <style name="Theme.SkyPulse" parent="Theme.AppCompat.DayNight.Dialog">
+             <!-- Customize your theme here. -->
+             <!-- For example:
+             <item name="colorPrimary">@color/my_light_primary</item>
+             <item name="colorPrimaryVariant">@color/my_light_primary_variant</item>
+             <item name="colorOnPrimary">@color/white</item>
+             -->
+         </style>
+</resources>
