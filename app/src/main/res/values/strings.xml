@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">SkyPulse</string>
+    <string name="search_view_hint">Search for A City</string>
 </resources>

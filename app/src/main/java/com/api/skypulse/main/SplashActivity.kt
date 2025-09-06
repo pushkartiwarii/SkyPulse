@@ -1,16 +1,16 @@
 package com.api.skypulse.main
 
-import android.annotation.SuppressLint
+import android.animation.Animator // Added import
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+// Handler and Looper imports are no longer needed
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.api.skypulse.R
+import com.airbnb.lottie.LottieAnimationView // Added import
 
 class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,10 +29,33 @@ class SplashActivity : AppCompatActivity() {
             }
         }
 
-        Handler(Looper.getMainLooper()).postDelayed({
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-            finish()
-        }, 3000) // thousand milisecond is equal to 1 second
+        val lottieAnimationView = findViewById<LottieAnimationView>(R.id.lottieAnimationView)
+        lottieAnimationView.addAnimatorListener(object : Animator.AnimatorListener {
+            override fun onAnimationStart(animation: Animator) {
+                // You can add logic here if needed when animation starts
+            }
+
+            override fun onAnimationEnd(animation: Animator) {
+                // Animation finished, navigate to MainActivity
+                val intent = Intent(this@SplashActivity, MainActivity::class.java)
+                startActivity(intent)
+                finish() // Finish SplashActivity so the user can't navigate back to it
+            }
+
+            override fun onAnimationCancel(animation: Animator) {
+                // You can add logic here if needed when animation is cancelled
+            }
+
+            override fun onAnimationRepeat(animation: Animator) {
+                // This won't be called since lottie_loop is false
+            }
+        })
+
+        // Removed the Handler based navigation:
+        // Handler(Looper.getMainLooper()).postDelayed({
+        //     val intent = Intent(this, MainActivity::class.java)
+        //     startActivity(intent)
+        //     finish()
+        // }, 3000)
     }
 }
